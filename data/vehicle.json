@@ -1,0 +1,54 @@
+{
+  "slug": "gt27",
+  "name": "Helios",
+  "tagline": "Electric all-terrain vehicles built for work.",
+  "heroCopy": "One electric platform, equipped for three jobs: Helios Farm, Helios Defence and Helios Mining.",
+  "overview": "Every Helios shares a 15 kW motor, a swappable 10 kWh battery and an 80 km/h top speed. Choose the version equipped for your work: Farm, Defence or Mining.",
+  "modelPath": "/models/gt27.glb",
+  "posterPath": "/models/gt27-poster.webp",
+  "images": [],
+  "hotspots": [
+    {
+      "key": "motor",
+      "label": "Motor",
+      "specGroupKey": "powertrain",
+      "position": null,
+      "normal": null
+    },
+    {
+      "key": "battery",
+      "label": "Battery pack",
+      "specGroupKey": "powertrain",
+      "position": "-0.342m 0.510m 0.000m",
+      "normal": null
+    },
+    {
+      "key": "suspension",
+      "label": "Suspension",
+      "specGroupKey": "suspension_steering",
+      "position": "-0.481m 0.492m 0.268m",
+      "normal": null
+    },
+    {
+      "key": "brakes",
+      "label": "Brakes",
+      "specGroupKey": "brakes",
+      "position": "0.863m -0.076m -0.624m",
+      "normal": null
+    },
+    {
+      "key": "chassis",
+      "label": "Chassis",
+      "specGroupKey": "chassis",
+      "position": "-0.149m 1.115m 0.142m",
+      "normal": null
+    },
+    {
+      "key": "cockpit",
+      "label": "Cockpit",
+      "specGroupKey": "safety",
+      "position": "0.270m 0.252m 0.000m",
+      "normal": null
+    }
+  ]
+}

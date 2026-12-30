@@ -1,0 +1,130 @@
+; FBX 7.4.0 project file
+; Test fixture for `npm run model:selftest`: two named cubes with named
+; materials ("body_paint", "frame"), so the pipeline's node/material listing can
+; be checked. NOT the GT27 model; never copy this into public/.
+FBXHeaderExtension:  {
+	FBXHeaderVersion: 1003
+	FBXVersion: 7400
+	Creator: "THR test fixture"
+}
+GlobalSettings:  {
+	Version: 1000
+	Properties70:  {
+		P: "UpAxis", "int", "Integer", "",1
+		P: "UpAxisSign", "int", "Integer", "",1
+		P: "FrontAxis", "int", "Integer", "",2
+		P: "FrontAxisSign", "int", "Integer", "",1
+		P: "CoordAxis", "int", "Integer", "",0
+		P: "CoordAxisSign", "int", "Integer", "",1
+		P: "UnitScaleFactor", "double", "Number", "",100
+	}
+}
+Definitions:  {
+	Version: 100
+	Count: 6
+	ObjectType: "Model" {
+		Count: 2
+	}
+	ObjectType: "Geometry" {
+		Count: 2
+	}
+	ObjectType: "Material" {
+		Count: 2
+	}
+}
+Objects:  {
+	Geometry: 1001, "Geometry::BodyMesh", "Mesh" {
+		Vertices: *24 {
+			a: -1,-0.5,-2,1,-0.5,-2,1,0.5,-2,-1,0.5,-2,-1,-0.5,2,1,-0.5,2,1,0.5,2,-1,0.5,2
+		}
+		PolygonVertexIndex: *24 {
+			a: 0,3,2,-2,4,5,6,-8,0,1,5,-5,1,2,6,-6,2,3,7,-7,3,0,4,-8
+		}
+		GeometryVersion: 124
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 1002, "Geometry::FrameMesh", "Mesh" {
+		Vertices: *24 {
+			a: -1.2,-0.8,-2.2,1.2,-0.8,-2.2,1.2,-0.6,-2.2,-1.2,-0.6,-2.2,-1.2,-0.8,2.2,1.2,-0.8,2.2,1.2,-0.6,2.2,-1.2,-0.6,2.2
+		}
+		PolygonVertexIndex: *24 {
+			a: 0,3,2,-2,4,5,6,-8,0,1,5,-5,1,2,6,-6,2,3,7,-7,3,0,4,-8
+		}
+		GeometryVersion: 124
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+		}
+	}
+	Model: 2001, "Model::body_panels", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,0.4,0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "InheritType", "enum", "", "",1
+		}
+		Shading: T
+		Culling: "CullingOff"
+	}
+	Model: 2002, "Model::chassis", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,0,0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "InheritType", "enum", "", "",1
+		}
+		Shading: T
+		Culling: "CullingOff"
+	}
+	Material: 3001, "Material::body_paint", "" {
+		Version: 102
+		ShadingModel: "phong"
+		MultiLayer: 0
+		Properties70:  {
+			P: "DiffuseColor", "Color", "", "A",0.96,0.82,0
+		}
+	}
+	Material: 3002, "Material::frame", "" {
+		Version: 102
+		ShadingModel: "phong"
+		MultiLayer: 0
+		Properties70:  {
+			P: "DiffuseColor", "Color", "", "A",0.1,0.1,0.1
+		}
+	}
+}
+Connections:  {
+	C: "OO",2001,0
+	C: "OO",2002,0
+	C: "OO",1001,2001
+	C: "OO",1002,2002
+	C: "OO",3001,2001
+	C: "OO",3002,2002
+}

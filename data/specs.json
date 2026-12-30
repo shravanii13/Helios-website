@@ -1,0 +1,372 @@
+{
+  "_readme": "groups[] defines every spec line and its unit once, so units stay consistent. values[variant][\"group.item\"] holds the value; null means TBC. NOTE (27 Dec 2026): most values are ESTIMATES added for the demo, not measured. From the team's table: motor_peak_power, battery_capacity, battery_chemistry, range, range_loaded, top_speed, gradeability, gradeability_loaded, total_load, towing_capacity. From the CAD model: length, width, height, wheelbase, ground_clearance, disc_diameter, front_suspension, rear_suspension, steering, front_brakes. See TODO.md.",
+  "groups": [
+    {
+      "key": "powertrain",
+      "title": "Powertrain",
+      "items": [
+        {
+          "key": "motor",
+          "label": "Motor",
+          "unit": null
+        },
+        {
+          "key": "motor_peak_power",
+          "label": "Motor peak power",
+          "unit": "kW"
+        },
+        {
+          "key": "motor_peak_torque",
+          "label": "Motor peak torque",
+          "unit": "Nm"
+        },
+        {
+          "key": "controller",
+          "label": "Motor controller",
+          "unit": null
+        },
+        {
+          "key": "battery_chemistry",
+          "label": "Battery chemistry",
+          "unit": null
+        },
+        {
+          "key": "battery_capacity",
+          "label": "Battery pack capacity",
+          "unit": "kWh"
+        },
+        {
+          "key": "battery_voltage",
+          "label": "Nominal pack voltage",
+          "unit": "V"
+        },
+        {
+          "key": "bms",
+          "label": "Battery management system",
+          "unit": null
+        },
+        {
+          "key": "charging_time",
+          "label": "Charging time (0–100%)",
+          "unit": "h"
+        },
+        {
+          "key": "transmission",
+          "label": "Transmission",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "key": "performance",
+      "title": "Performance",
+      "items": [
+        {
+          "key": "top_speed",
+          "label": "Top speed",
+          "unit": "km/h"
+        },
+        {
+          "key": "accel_0_50",
+          "label": "0–50 km/h",
+          "unit": "s"
+        },
+        {
+          "key": "range",
+          "label": "Range",
+          "unit": "km"
+        },
+        {
+          "key": "range_loaded",
+          "label": "Range, loaded",
+          "unit": "km"
+        },
+        {
+          "key": "gradeability",
+          "label": "Gradeability",
+          "unit": "°"
+        },
+        {
+          "key": "gradeability_loaded",
+          "label": "Gradeability, loaded",
+          "unit": "°"
+        },
+        {
+          "key": "total_load",
+          "label": "Total load",
+          "unit": "kg"
+        },
+        {
+          "key": "towing_capacity",
+          "label": "Towing capacity",
+          "unit": "kg"
+        }
+      ]
+    },
+    {
+      "key": "chassis",
+      "title": "Chassis",
+      "items": [
+        {
+          "key": "frame",
+          "label": "Frame type",
+          "unit": null
+        },
+        {
+          "key": "material",
+          "label": "Tube material",
+          "unit": null
+        },
+        {
+          "key": "frame_weight",
+          "label": "Frame weight",
+          "unit": "kg"
+        }
+      ]
+    },
+    {
+      "key": "suspension_steering",
+      "title": "Suspension & Steering",
+      "items": [
+        {
+          "key": "front_suspension",
+          "label": "Front suspension",
+          "unit": null
+        },
+        {
+          "key": "rear_suspension",
+          "label": "Rear suspension",
+          "unit": null
+        },
+        {
+          "key": "front_travel",
+          "label": "Front wheel travel",
+          "unit": "mm"
+        },
+        {
+          "key": "rear_travel",
+          "label": "Rear wheel travel",
+          "unit": "mm"
+        },
+        {
+          "key": "steering",
+          "label": "Steering",
+          "unit": null
+        },
+        {
+          "key": "turning_radius",
+          "label": "Turning radius",
+          "unit": "mm"
+        }
+      ]
+    },
+    {
+      "key": "brakes",
+      "title": "Brakes",
+      "items": [
+        {
+          "key": "front_brakes",
+          "label": "Front brakes",
+          "unit": null
+        },
+        {
+          "key": "rear_brakes",
+          "label": "Rear brakes",
+          "unit": null
+        },
+        {
+          "key": "disc_diameter",
+          "label": "Disc diameter",
+          "unit": "mm"
+        }
+      ]
+    },
+    {
+      "key": "dimensions_weight",
+      "title": "Dimensions & Weight",
+      "items": [
+        {
+          "key": "length",
+          "label": "Overall length",
+          "unit": "mm"
+        },
+        {
+          "key": "width",
+          "label": "Overall width",
+          "unit": "mm"
+        },
+        {
+          "key": "height",
+          "label": "Overall height",
+          "unit": "mm"
+        },
+        {
+          "key": "wheelbase",
+          "label": "Wheelbase",
+          "unit": "mm"
+        },
+        {
+          "key": "ground_clearance",
+          "label": "Ground clearance",
+          "unit": "mm"
+        },
+        {
+          "key": "kerb_weight",
+          "label": "Kerb weight",
+          "unit": "kg"
+        }
+      ]
+    },
+    {
+      "key": "electronics_daq",
+      "title": "Electronics & DAQ",
+      "items": [
+        {
+          "key": "dash",
+          "label": "Dash / display",
+          "unit": null
+        },
+        {
+          "key": "daq",
+          "label": "Data acquisition",
+          "unit": null
+        },
+        {
+          "key": "telemetry",
+          "label": "Telemetry",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "key": "safety",
+      "title": "Safety",
+      "items": [
+        {
+          "key": "roll_cage",
+          "label": "Roll cage",
+          "unit": null
+        },
+        {
+          "key": "harness",
+          "label": "Harness",
+          "unit": null
+        },
+        {
+          "key": "kill_switches",
+          "label": "Kill switches",
+          "unit": null
+        },
+        {
+          "key": "fire_safety",
+          "label": "Fire safety",
+          "unit": null
+        }
+      ]
+    }
+  ],
+  "values": {
+    "farming": {
+      "values": {
+        "powertrain.motor": "Permanent-magnet AC motor",
+        "powertrain.motor_peak_power": 15,
+        "powertrain.motor_peak_torque": 60,
+        "powertrain.battery_chemistry": "LFP, swappable",
+        "powertrain.battery_capacity": 10,
+        "powertrain.battery_voltage": 48,
+        "powertrain.charging_time": 5,
+        "powertrain.transmission": "Single-speed gear reduction",
+        "performance.top_speed": 80,
+        "performance.accel_0_50": 5.5,
+        "performance.range": 60,
+        "performance.range_loaded": 40,
+        "performance.gradeability": 45,
+        "performance.gradeability_loaded": 25,
+        "performance.total_load": 200,
+        "performance.towing_capacity": 300,
+        "chassis.frame": "Tubular space frame",
+        "suspension_steering.front_suspension": "Double wishbone",
+        "suspension_steering.rear_suspension": "Double wishbone",
+        "suspension_steering.front_travel": 200,
+        "suspension_steering.rear_travel": 220,
+        "suspension_steering.steering": "Rack and pinion",
+        "brakes.front_brakes": "Hydraulic disc, Wilwood PS1 calipers",
+        "brakes.disc_diameter": 170,
+        "dimensions_weight.length": 2006,
+        "dimensions_weight.width": 1452,
+        "dimensions_weight.height": 1575,
+        "dimensions_weight.wheelbase": 1320,
+        "dimensions_weight.ground_clearance": 350,
+        "dimensions_weight.kerb_weight": 300
+      }
+    },
+    "mining": {
+      "values": {
+        "powertrain.motor": "Permanent-magnet AC motor",
+        "powertrain.motor_peak_power": 15,
+        "powertrain.motor_peak_torque": 60,
+        "powertrain.battery_chemistry": "LFP, swappable",
+        "powertrain.battery_capacity": 10,
+        "powertrain.battery_voltage": 48,
+        "powertrain.charging_time": 5,
+        "powertrain.transmission": "Single-speed gear reduction",
+        "performance.top_speed": 80,
+        "performance.accel_0_50": 5.5,
+        "performance.range": 60,
+        "performance.range_loaded": 40,
+        "performance.gradeability": 45,
+        "performance.gradeability_loaded": 25,
+        "performance.total_load": 200,
+        "performance.towing_capacity": 300,
+        "chassis.frame": "Tubular space frame",
+        "suspension_steering.front_suspension": "Double wishbone",
+        "suspension_steering.rear_suspension": "Double wishbone",
+        "suspension_steering.front_travel": 220,
+        "suspension_steering.rear_travel": 240,
+        "suspension_steering.steering": "Rack and pinion",
+        "brakes.front_brakes": "Hydraulic disc, Wilwood PS1 calipers",
+        "brakes.disc_diameter": 170,
+        "dimensions_weight.length": 2006,
+        "dimensions_weight.width": 1452,
+        "dimensions_weight.height": 1575,
+        "dimensions_weight.wheelbase": 1320,
+        "dimensions_weight.ground_clearance": 350,
+        "dimensions_weight.kerb_weight": 310
+      }
+    },
+    "defence": {
+      "values": {
+        "powertrain.motor": "Permanent-magnet AC motor",
+        "powertrain.motor_peak_power": 15,
+        "powertrain.motor_peak_torque": 60,
+        "powertrain.battery_chemistry": "LFP, swappable",
+        "powertrain.battery_capacity": 10,
+        "powertrain.battery_voltage": 48,
+        "powertrain.charging_time": 5,
+        "powertrain.transmission": "Single-speed gear reduction",
+        "performance.top_speed": 80,
+        "performance.accel_0_50": 5.5,
+        "performance.range": 60,
+        "performance.range_loaded": 40,
+        "performance.gradeability": 45,
+        "performance.gradeability_loaded": 25,
+        "performance.total_load": 200,
+        "performance.towing_capacity": 300,
+        "chassis.frame": "Tubular space frame",
+        "suspension_steering.front_suspension": "Double wishbone",
+        "suspension_steering.rear_suspension": "Double wishbone",
+        "suspension_steering.front_travel": 240,
+        "suspension_steering.rear_travel": 260,
+        "suspension_steering.steering": "Rack and pinion",
+        "brakes.front_brakes": "Hydraulic disc, Wilwood PS1 calipers",
+        "brakes.disc_diameter": 170,
+        "dimensions_weight.length": 2006,
+        "dimensions_weight.width": 1452,
+        "dimensions_weight.height": 1575,
+        "dimensions_weight.wheelbase": 1320,
+        "dimensions_weight.ground_clearance": 350,
+        "dimensions_weight.kerb_weight": 320
+      }
+    }
+  }
+}

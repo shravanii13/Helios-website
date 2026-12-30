@@ -1,0 +1,39 @@
+{
+  "_readme": "Delivery rules for checkout. null means to be confirmed: that area can't be chosen at checkout until the team sets its fee and time. Zones match the longest pincode prefix; an empty prefix matches any Indian pincode. days = working days after dispatch; made-to-order parts add their lead time.",
+  "pickup": {
+    "enabled": true,
+    "label": "Pick up at Helios Workshop",
+    "note": "Free. We'll email you when your order is ready to collect."
+  },
+  "dispatchDays": null,
+  "zones": [
+    {
+      "name": "Bengaluru",
+      "pincodePrefixes": [
+        "560"
+      ],
+      "days": null,
+      "feePaise": null
+    },
+    {
+      "name": "Rest of Karnataka",
+      "pincodePrefixes": [
+        "56",
+        "57",
+        "58",
+        "59"
+      ],
+      "days": null,
+      "feePaise": null
+    },
+    {
+      "name": "Rest of India",
+      "pincodePrefixes": [
+        ""
+      ],
+      "days": null,
+      "feePaise": null
+    }
+  ],
+  "notServiceablePrefixes": []
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "slug": "is-this-live",
+    "category": "General",
+    "question": "Can I actually buy a vehicle or book a ride here?",
+    "answer": "Not yet. This site is a concept demo built by Team Helios Racing. No real sales, payments or bookings are taken while the demo banner is showing. Payments run in test mode and emails go to a test inbox.",
+    "tags": [
+      "demo",
+      "orders",
+      "bookings"
+    ]
+  },
+  {
+    "slug": "where-is-workshop",
+    "category": "General",
+    "question": "Where is the workshop?",
+    "answer": "Helios Workshop, Mysore Road, Bengaluru 560059. Test rides and service appointments happen there.",
+    "tags": [
+      "location",
+      "workshop",
+      "address"
+    ]
+  },
+  {
+    "slug": "what-is-helios",
+    "category": "Vehicle",
+    "question": "What is Helios?",
+    "answer": "Helios is Team Helios Racing's range of electric all-terrain vehicles. There are three: Helios Farm, Helios Defence and Helios Mining. The Specs page lists the figures for each one.",
+    "tags": [
+      "helios",
+      "vehicle"
+    ]
+  },
+  {
+    "slug": "test-ride-licence",
+    "category": "Test rides",
+    "question": "Do I need a driving licence for a test ride?",
+    "answer": "Yes. You must be 18 or over and hold a valid driving licence. We check the licence in person when you arrive; we never ask you to upload it.",
+    "tags": [
+      "test ride",
+      "licence",
+      "age"
+    ]
+  },
+  {
+    "slug": "test-ride-gear",
+    "category": "Test rides",
+    "question": "What should I bring to a test ride?",
+    "answer": "Bring your driving licence. A helmet and safety gear are provided, and you'll get a safety briefing and sign a waiver on site before riding on the supervised track.",
+    "tags": [
+      "test ride",
+      "gear",
+      "safety"
+    ]
+  },
+  {
+    "slug": "warranty-how-to-claim",
+    "category": "Warranty",
+    "question": "How do I make a warranty claim?",
+    "answer": "Register your vehicle on the Warranty page, then raise a claim with photos and a short description. We'll review it and, if it's approved, offer you a warranty service slot.",
+    "tags": [
+      "warranty",
+      "claim"
+    ]
+  },
+  {
+    "slug": "finance-available",
+    "category": "Finance",
+    "question": "Is finance available?",
+    "answer": "The Finance page lists the ways to pay, with indicative rates and an EMI calculator. Final rates and approval depend on the lender.",
+    "tags": [
+      "finance",
+      "emi",
+      "loan"
+    ]
+  }
+]

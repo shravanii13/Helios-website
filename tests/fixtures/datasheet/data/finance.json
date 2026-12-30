@@ -1,0 +1,75 @@
+[
+  {
+    "slug": "pay-in-full",
+    "kind": "PAY_IN_FULL",
+    "name": "Pay in full",
+    "summary": "Pay the full price online or at the workshop. No interest, no paperwork beyond the invoice.",
+    "eligibility": [
+      "Anyone buying a THR car or part."
+    ],
+    "documents": [
+      "None beyond your order details."
+    ],
+    "rateMinBps": null,
+    "rateMaxBps": null,
+    "tenuresMonths": [],
+    "minDownPct": null,
+    "partners": []
+  },
+  {
+    "slug": "bank-loan",
+    "kind": "LOAN",
+    "name": "Vehicle loan",
+    "summary": "Test option. A loan from a bank or NBFC, repaid in monthly instalments. Replace the rates, tenures and down payment with real figures.",
+    "eligibility": [
+      "Sample: Indian resident aged 21 or over",
+      "Sample: a regular income or a co-applicant who has one"
+    ],
+    "documents": [
+      "Proof of identity",
+      "Proof of address",
+      "Recent income proof (salary slips or ITR)",
+      "Bank statements for the last few months"
+    ],
+    "rateMinBps": 900,
+    "rateMaxBps": 1400,
+    "tenuresMonths": [
+      12,
+      24,
+      36,
+      48,
+      60
+    ],
+    "minDownPct": 10,
+    "partners": [
+      {
+        "name": "Example Lender (unconfirmed)",
+        "confirmed": false
+      }
+    ]
+  },
+  {
+    "slug": "emi",
+    "kind": "EMI",
+    "name": "Card / NBFC EMI",
+    "summary": "Test option. Split the price into monthly instalments on an eligible card or through an NBFC at checkout. Replace with real terms.",
+    "eligibility": [
+      "Sample: an eligible credit card, or approval from the NBFC"
+    ],
+    "documents": [
+      "Usually none beyond your card or NBFC account"
+    ],
+    "rateMinBps": 1200,
+    "rateMaxBps": 1800,
+    "tenuresMonths": [
+      3,
+      6,
+      9,
+      12,
+      18,
+      24
+    ],
+    "minDownPct": 0,
+    "partners": []
+  }
+]

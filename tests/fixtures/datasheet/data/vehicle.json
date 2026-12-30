@@ -1,0 +1,54 @@
+{
+  "slug": "gt27",
+  "name": "GT27",
+  "tagline": "The electric all-terrain car from Team Helios Racing.",
+  "heroCopy": "Designed, built and raced by the e-BAJA team of RV College of Engineering, Bengaluru.",
+  "overview": "TODO: a short overview of GT27 from the team (what's new this season, design goals, results).",
+  "modelPath": "/models/gt27.glb",
+  "posterPath": "/models/gt27-poster.webp",
+  "images": [],
+  "hotspots": [
+    {
+      "key": "motor",
+      "label": "Motor",
+      "specGroupKey": "powertrain",
+      "position": null,
+      "normal": null
+    },
+    {
+      "key": "battery",
+      "label": "Battery pack",
+      "specGroupKey": "powertrain",
+      "position": "-0.342m 0.510m 0.000m",
+      "normal": null
+    },
+    {
+      "key": "suspension",
+      "label": "Suspension",
+      "specGroupKey": "suspension_steering",
+      "position": "-0.481m 0.492m 0.268m",
+      "normal": null
+    },
+    {
+      "key": "brakes",
+      "label": "Brakes",
+      "specGroupKey": "brakes",
+      "position": "0.863m -0.076m -0.624m",
+      "normal": null
+    },
+    {
+      "key": "chassis",
+      "label": "Chassis",
+      "specGroupKey": "chassis",
+      "position": "-0.149m 1.115m 0.142m",
+      "normal": null
+    },
+    {
+      "key": "cockpit",
+      "label": "Cockpit",
+      "specGroupKey": "safety",
+      "position": "0.270m 0.252m 0.000m",
+      "normal": null
+    }
+  ]
+}

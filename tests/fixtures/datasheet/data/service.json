@@ -1,0 +1,128 @@
+{
+  "serviceTypes": [
+    {
+      "slug": "general-inspection",
+      "name": "General inspection",
+      "description": "Test service. Replace with the real checklist, duration and price.",
+      "durationMinutes": 60,
+      "pricePaise": 150000,
+      "warrantyEligible": false
+    },
+    {
+      "slug": "brake-service",
+      "name": "Brake service",
+      "description": "Test service. Replace with the real scope, duration and price.",
+      "durationMinutes": 90,
+      "pricePaise": 250000,
+      "warrantyEligible": false
+    },
+    {
+      "slug": "battery-health-check",
+      "name": "Battery health check",
+      "description": "Test service. Replace with the real scope, duration and price.",
+      "durationMinutes": 60,
+      "pricePaise": 200000,
+      "warrantyEligible": true
+    },
+    {
+      "slug": "suspension-service",
+      "name": "Suspension service",
+      "description": "Test service. Replace with the real scope, duration and price.",
+      "durationMinutes": 180,
+      "pricePaise": 400000,
+      "warrantyEligible": false
+    },
+    {
+      "slug": "electrical-diagnostics",
+      "name": "Electrical diagnostics",
+      "description": "Test service. Priced on inspection.",
+      "durationMinutes": 120,
+      "pricePaise": null,
+      "warrantyEligible": true
+    },
+    {
+      "slug": "warranty-repair",
+      "name": "Warranty repair",
+      "description": "Test service used for approved warranty claims. Priced on inspection.",
+      "durationMinutes": 180,
+      "pricePaise": null,
+      "warrantyEligible": true
+    }
+  ],
+  "locations": [
+    {
+      "slug": "helios-workshop-rvce",
+      "name": "Helios Workshop, RVCE",
+      "address": "RV College of Engineering, Mysore Road, Bengaluru 560059",
+      "mapUrl": null,
+      "timezone": "Asia/Kolkata",
+      "_hoursNote": "Opening hours, slot length, capacity and notice are TEST values (TODO).",
+      "hours": {
+        "mon": [
+          [
+            "09:30",
+            "17:30"
+          ]
+        ],
+        "tue": [
+          [
+            "09:30",
+            "17:30"
+          ]
+        ],
+        "wed": [
+          [
+            "09:30",
+            "17:30"
+          ]
+        ],
+        "thu": [
+          [
+            "09:30",
+            "17:30"
+          ]
+        ],
+        "fri": [
+          [
+            "09:30",
+            "17:30"
+          ]
+        ],
+        "sat": [
+          [
+            "10:00",
+            "14:00"
+          ]
+        ],
+        "sun": []
+      },
+      "slotMinutes": 30,
+      "minNoticeHours": 12,
+      "maxAdvanceDays": 30,
+      "resources": [
+        {
+          "kind": "TEST_RIDE",
+          "name": "Test track",
+          "capacity": 2
+        },
+        {
+          "kind": "SERVICE_BAY",
+          "name": "Service bays",
+          "capacity": 2
+        }
+      ],
+      "blackouts": [
+        {
+          "startsOn": "2026-12-25",
+          "endsOn": "2026-12-25",
+          "resourceKind": null,
+          "reason": "Holiday"
+        }
+      ]
+    }
+  ],
+  "testRide": {
+    "_note": "Shown on /test-ride under 'What to expect'. Duration is a TEST value (TODO).",
+    "durationMinutes": 30
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "_readme": "groups[] defines every spec line and its unit once, so units stay consistent. values[variant][\"group.item\"] holds the value; null means TBC. Every GT27 spec is still TODO, so all numbers here are TEST values.",
+  "groups": [
+    {
+      "key": "powertrain",
+      "title": "Powertrain",
+      "items": [
+        {
+          "key": "motor",
+          "label": "Motor",
+          "unit": null
+        },
+        {
+          "key": "motor_peak_power",
+          "label": "Motor peak power",
+          "unit": "kW"
+        },
+        {
+          "key": "motor_peak_torque",
+          "label": "Motor peak torque",
+          "unit": "Nm"
+        },
+        {
+          "key": "controller",
+          "label": "Motor controller",
+          "unit": null
+        },
+        {
+          "key": "battery_chemistry",
+          "label": "Battery chemistry",
+          "unit": null
+        },
+        {
+          "key": "battery_capacity",
+          "label": "Battery pack capacity",
+          "unit": "kWh"
+        },
+        {
+          "key": "battery_voltage",
+          "label": "Nominal pack voltage",
+          "unit": "V"
+        },
+        {
+          "key": "bms",
+          "label": "Battery management system",
+          "unit": null
+        },
+        {
+          "key": "charging_time",
+          "label": "Charging time (0–100%)",
+          "unit": "h"
+        },
+        {
+          "key": "transmission",
+          "label": "Transmission",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "key": "performance",
+      "title": "Performance",
+      "items": [
+        {
+          "key": "top_speed",
+          "label": "Top speed",
+          "unit": "km/h"
+        },
+        {
+          "key": "accel_0_50",
+          "label": "0–50 km/h",
+          "unit": "s"
+        },
+        {
+          "key": "range",
+          "label": "Range (endurance use)",
+          "unit": "km"
+        }
+      ]
+    },
+    {
+      "key": "chassis",
+      "title": "Chassis",
+      "items": [
+        {
+          "key": "frame",
+          "label": "Frame type",
+          "unit": null
+        },
+        {
+          "key": "material",
+          "label": "Tube material",
+          "unit": null
+        },
+        {
+          "key": "frame_weight",
+          "label": "Frame weight",
+          "unit": "kg"
+        }
+      ]
+    },
+    {
+      "key": "suspension_steering",
+      "title": "Suspension & Steering",
+      "items": [
+        {
+          "key": "front_suspension",
+          "label": "Front suspension",
+          "unit": null
+        },
+        {
+          "key": "rear_suspension",
+          "label": "Rear suspension",
+          "unit": null
+        },
+        {
+          "key": "front_travel",
+          "label": "Front wheel travel",
+          "unit": "mm"
+        },
+        {
+          "key": "rear_travel",
+          "label": "Rear wheel travel",
+          "unit": "mm"
+        },
+        {
+          "key": "steering",
+          "label": "Steering",
+          "unit": null
+        },
+        {
+          "key": "turning_radius",
+          "label": "Turning radius",
+          "unit": "mm"
+        }
+      ]
+    },
+    {
+      "key": "brakes",
+      "title": "Brakes",
+      "items": [
+        {
+          "key": "front_brakes",
+          "label": "Front brakes",
+          "unit": null
+        },
+        {
+          "key": "rear_brakes",
+          "label": "Rear brakes",
+          "unit": null
+        },
+        {
+          "key": "disc_diameter",
+          "label": "Disc diameter",
+          "unit": "mm"
+        }
+      ]
+    },
+    {
+      "key": "dimensions_weight",
+      "title": "Dimensions & Weight",
+      "items": [
+        {
+          "key": "length",
+          "label": "Overall length",
+          "unit": "mm"
+        },
+        {
+          "key": "width",
+          "label": "Overall width",
+          "unit": "mm"
+        },
+        {
+          "key": "height",
+          "label": "Overall height",
+          "unit": "mm"
+        },
+        {
+          "key": "wheelbase",
+          "label": "Wheelbase",
+          "unit": "mm"
+        },
+        {
+          "key": "ground_clearance",
+          "label": "Ground clearance",
+          "unit": "mm"
+        },
+        {
+          "key": "kerb_weight",
+          "label": "Kerb weight",
+          "unit": "kg"
+        }
+      ]
+    },
+    {
+      "key": "electronics_daq",
+      "title": "Electronics & DAQ",
+      "items": [
+        {
+          "key": "dash",
+          "label": "Dash / display",
+          "unit": null
+        },
+        {
+          "key": "daq",
+          "label": "Data acquisition",
+          "unit": null
+        },
+        {
+          "key": "telemetry",
+          "label": "Telemetry",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "key": "safety",
+      "title": "Safety",
+      "items": [
+        {
+          "key": "roll_cage",
+          "label": "Roll cage",
+          "unit": null
+        },
+        {
+          "key": "harness",
+          "label": "Harness",
+          "unit": null
+        },
+        {
+          "key": "kill_switches",
+          "label": "Kill switches",
+          "unit": null
+        },
+        {
+          "key": "fire_safety",
+          "label": "Fire safety",
+          "unit": null
+        }
+      ]
+    }
+  ],
+  "values": {
+    "farming": {
+      "values": {
+        "powertrain.motor_peak_power": 8,
+        "powertrain.motor_peak_torque": 40,
+        "powertrain.battery_capacity": 3.5,
+        "powertrain.battery_voltage": 48,
+        "powertrain.charging_time": 4,
+        "performance.top_speed": 50,
+        "performance.range": 40,
+        "suspension_steering.front_travel": 200,
+        "suspension_steering.rear_travel": 220,
+        "brakes.disc_diameter": 180,
+        "dimensions_weight.kerb_weight": 230
+      }
+    },
+    "mining": {
+      "values": {
+        "powertrain.motor_peak_power": 10,
+        "powertrain.motor_peak_torque": 48,
+        "powertrain.battery_capacity": 4.5,
+        "powertrain.battery_voltage": 48,
+        "powertrain.charging_time": 5,
+        "performance.top_speed": 55,
+        "performance.range": 50,
+        "suspension_steering.front_travel": 220,
+        "suspension_steering.rear_travel": 240,
+        "brakes.disc_diameter": 180,
+        "dimensions_weight.kerb_weight": 238
+      }
+    },
+    "defence": {
+      "values": {
+        "powertrain.motor_peak_power": 12,
+        "powertrain.motor_peak_torque": 55,
+        "powertrain.battery_capacity": 5.5,
+        "powertrain.battery_voltage": 60,
+        "powertrain.charging_time": 5,
+        "performance.top_speed": 60,
+        "performance.range": 60,
+        "suspension_steering.front_travel": 240,
+        "suspension_steering.rear_travel": 260,
+        "brakes.disc_diameter": 200,
+        "dimensions_weight.kerb_weight": 245
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "component": "BATTERY_PACK",
+    "title": "Battery pack",
+    "months": 24,
+    "kmLimit": null,
+    "hourLimit": 500,
+    "coverage": "Test coverage text. Replace with the team's real battery warranty terms.",
+    "exclusions": [
+      "Test exclusion: physical damage",
+      "Test exclusion: charging with a non-approved charger"
+    ]
+  },
+  {
+    "component": "MOTOR",
+    "title": "Motor",
+    "months": 24,
+    "kmLimit": null,
+    "hourLimit": 500,
+    "coverage": "Test coverage text. Replace with the team's real motor warranty terms.",
+    "exclusions": [
+      "Test exclusion: water ingress beyond the rated IP level"
+    ]
+  },
+  {
+    "component": "CONTROLLER",
+    "title": "Motor controller",
+    "months": 12,
+    "kmLimit": null,
+    "hourLimit": 300,
+    "coverage": "Test coverage text. Replace with the team's real controller warranty terms.",
+    "exclusions": [
+      "Test exclusion: unauthorised firmware changes"
+    ]
+  },
+  {
+    "component": "CHASSIS",
+    "title": "Chassis & roll cage",
+    "months": 12,
+    "kmLimit": null,
+    "hourLimit": null,
+    "coverage": "Test coverage text. Replace with the team's real chassis warranty terms.",
+    "exclusions": [
+      "Test exclusion: crash damage",
+      "Test exclusion: welding by third parties"
+    ]
+  },
+  {
+    "component": "ELECTRICS",
+    "title": "Electrics & wiring",
+    "months": 6,
+    "kmLimit": null,
+    "hourLimit": null,
+    "coverage": "Test coverage text. Replace with the team's real electrics warranty terms.",
+    "exclusions": [
+      "Test exclusion: aftermarket accessories"
+    ]
+  },
+  {
+    "component": "OTHER",
+    "title": "Other components",
+    "months": 3,
+    "kmLimit": null,
+    "hourLimit": null,
+    "coverage": "Test coverage text. Replace with the team's real terms for other parts.",
+    "exclusions": [
+      "Test exclusion: wear items (tyres, brake pads, chain)"
+    ]
+  }
+]

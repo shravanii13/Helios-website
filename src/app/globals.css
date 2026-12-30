@@ -1,0 +1,316 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * THR design tokens (PROMPT.md §1). There is no tokens file in the main site yet,
+ * so these are the source of truth. See DECISIONS.md for the contrast-driven extras.
+ */
+:root {
+  /* Brand */
+  --helios-yellow: #f5d000;
+  --asphalt: #0b0b0b;
+  --carbon: #151515;
+  --graphite: #262626;
+  --bone: #f3f1ea;
+  --gt-red: #d22b2b;
+
+  /* Accessibility extras (AA on asphalt / carbon) */
+  --steel: #a8a59c; /* secondary text: 8.3:1 on asphalt */
+  --steel-line: #6b6860; /* form-control borders: 3.5:1 on asphalt (WCAG 1.4.11) */
+  --gt-red-bright: #f0605a; /* red text on dark: 6.1:1 (gt-red is only 3.9:1) */
+  --ok-green: #5fd38d;
+
+  /* shadcn semantic mapping: the whole site is dark by default */
+  --background: var(--asphalt);
+  --foreground: var(--bone);
+  --card: var(--carbon);
+  --card-foreground: var(--bone);
+  --popover: var(--carbon);
+  --popover-foreground: var(--bone);
+  --primary: var(--helios-yellow);
+  --primary-foreground: var(--asphalt);
+  --secondary: var(--graphite);
+  --secondary-foreground: var(--bone);
+  --muted: #1c1c1c;
+  --muted-foreground: var(--steel);
+  --accent: var(--graphite);
+  --accent-foreground: var(--bone);
+  --destructive: var(--gt-red-bright);
+  --border: var(--graphite);
+  --input: var(--steel-line);
+  --ring: var(--helios-yellow);
+  --focus: var(--helios-yellow);
+  --radius: 0.125rem;
+
+  --chart-1: var(--helios-yellow);
+  --chart-2: var(--bone);
+  --chart-3: var(--steel);
+  --chart-4: var(--gt-red);
+  --chart-5: var(--graphite);
+  --sidebar: var(--carbon);
+  --sidebar-foreground: var(--bone);
+  --sidebar-primary: var(--helios-yellow);
+  --sidebar-primary-foreground: var(--asphalt);
+  --sidebar-accent: var(--graphite);
+  --sidebar-accent-foreground: var(--bone);
+  --sidebar-border: var(--graphite);
+  --sidebar-ring: var(--helios-yellow);
+
+  --skew: -12deg;
+  --banner-h: 0px;
+  color-scheme: dark;
+}
+
+/*
+ * Light "bone" surfaces (sponsor cards, printable panels). Yellow is never used as
+ * text or focus colour here: yellow on bone fails contrast.
+ */
+.surface-bone {
+  --background: var(--bone);
+  --foreground: var(--asphalt);
+  --card: #ffffff;
+  --card-foreground: var(--asphalt);
+  --muted-foreground: #4a4840;
+  --border: #d9d6cc;
+  --input: #8a877e;
+  --primary: var(--asphalt);
+  --primary-foreground: var(--bone);
+  --ring: var(--asphalt);
+  --focus: var(--asphalt);
+  --destructive: #a61e1e;
+  background: var(--bone);
+  color: var(--asphalt);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-helios-yellow: var(--helios-yellow);
+  --color-asphalt: var(--asphalt);
+  --color-carbon: var(--carbon);
+  --color-graphite: var(--graphite);
+  --color-bone: var(--bone);
+  --color-gt-red: var(--gt-red);
+  --color-gt-red-bright: var(--gt-red-bright);
+  --color-steel: var(--steel);
+  --color-steel-line: var(--steel-line);
+  --color-ok-green: var(--ok-green);
+
+  --font-sans: var(--ff-body), var(--ff-rupee), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--ff-display), var(--ff-rupee), "Arial Narrow", sans-serif;
+  --font-hud: var(--ff-hud), var(--ff-rupee), ui-monospace, monospace;
+  --font-heading: var(--font-display);
+  --font-mono: var(--font-hud);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--banner-h) + 5rem);
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  /* One visible focus style everywhere; --focus switches on light surfaces. */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--helios-yellow);
+    color: var(--asphalt);
+  }
+}
+
+@layer components {
+  /* Display type: Barlow Condensed 800 italic, caps. Headings and prices. */
+  .font-display-x {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+  }
+  /* HUD labels: Chakra Petch caps with tracking. Specs, part numbers, tags. */
+  .hud-label {
+    font-family: var(--font-hud);
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /*
+   * Skewed button shape. The background and focus ring sit on skewed
+   * pseudo-elements, so the label stays upright and the outline isn't clipped.
+   */
+  .skew-shape {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+    border-color: transparent !important;
+  }
+  .skew-shape::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: skewX(var(--skew));
+    background: var(--skew-bg, var(--primary));
+    border: 1px solid var(--skew-border, transparent);
+    transition: background-color 150ms ease, filter 150ms ease;
+  }
+  .skew-shape:focus-visible {
+    outline: none;
+  }
+  .skew-shape:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    transform: skewX(var(--skew));
+    outline: 2px solid var(--focus);
+    pointer-events: none;
+  }
+
+  /* Skewed image mask (10–12°). */
+  .skew-mask {
+    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+  }
+
+  /* Thin HUD corner brackets drawn with gradients, so no extra DOM is needed. */
+  .hud-frame {
+    --b: var(--hud-color, var(--helios-yellow));
+    --l: 14px;
+    --t: 1.5px;
+    background:
+      linear-gradient(var(--b), var(--b)) top left / var(--l) var(--t),
+      linear-gradient(var(--b), var(--b)) top left / var(--t) var(--l),
+      linear-gradient(var(--b), var(--b)) top right / var(--l) var(--t),
+      linear-gradient(var(--b), var(--b)) top right / var(--t) var(--l),
+      linear-gradient(var(--b), var(--b)) bottom left / var(--l) var(--t),
+      linear-gradient(var(--b), var(--b)) bottom left / var(--t) var(--l),
+      linear-gradient(var(--b), var(--b)) bottom right / var(--l) var(--t),
+      linear-gradient(var(--b), var(--b)) bottom right / var(--t) var(--l);
+    background-repeat: no-repeat;
+  }
+
+  /* Hazard-stripe divider. Decorative only (aria-hidden). */
+  .hazard {
+    height: 8px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--helios-yellow) 0 10px,
+      var(--asphalt) 10px 20px
+    );
+  }
+  .hazard-thin {
+    height: 4px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--helios-yellow) 0 6px,
+      transparent 6px 12px
+    );
+  }
+
+  /* Long-form text: legal pages, policies. */
+  .legal-prose {
+    line-height: 1.7;
+  }
+  .legal-prose h2 {
+    font-size: 1.75rem;
+    margin-top: 2.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .legal-prose p,
+  .legal-prose ul {
+    margin-top: 0.85rem;
+    color: color-mix(in oklab, var(--bone) 88%, var(--steel));
+  }
+  .legal-prose ul {
+    list-style: square;
+    padding-left: 1.25rem;
+  }
+  .legal-prose li {
+    margin-top: 0.45rem;
+  }
+  .legal-prose li::marker {
+    color: var(--helios-yellow);
+  }
+  .legal-prose strong {
+    color: var(--bone);
+  }
+  .legal-prose a {
+    text-decoration: underline;
+    text-decoration-color: var(--helios-yellow);
+    text-underline-offset: 3px;
+  }
+}
+
+/* Honour reduced motion everywhere (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

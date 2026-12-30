@@ -1,0 +1,71 @@
+[
+  {
+    "component": "BATTERY_PACK",
+    "title": "Battery pack",
+    "months": 24,
+    "kmLimit": null,
+    "hourLimit": 500,
+    "coverage": "Defects in the cells, pack assembly and battery management system under normal use.",
+    "exclusions": [
+      "Physical or crash damage",
+      "Charging with a charger we haven't approved"
+    ]
+  },
+  {
+    "component": "MOTOR",
+    "title": "Motor",
+    "months": 24,
+    "kmLimit": null,
+    "hourLimit": 500,
+    "coverage": "Defects in the motor's windings, magnets and bearings under normal use.",
+    "exclusions": [
+      "Water damage from submersion",
+      "Running the motor beyond its rated limits"
+    ]
+  },
+  {
+    "component": "CONTROLLER",
+    "title": "Motor controller",
+    "months": 12,
+    "kmLimit": null,
+    "hourLimit": 300,
+    "coverage": "Defects in the controller's hardware and factory settings.",
+    "exclusions": [
+      "Unauthorised firmware or setting changes"
+    ]
+  },
+  {
+    "component": "CHASSIS",
+    "title": "Chassis & roll cage",
+    "months": 12,
+    "kmLimit": null,
+    "hourLimit": null,
+    "coverage": "Defects in the frame's material and factory welds.",
+    "exclusions": [
+      "Crash damage",
+      "Welding or changes made by others"
+    ]
+  },
+  {
+    "component": "ELECTRICS",
+    "title": "Electrics & wiring",
+    "months": 6,
+    "kmLimit": null,
+    "hourLimit": null,
+    "coverage": "Defects in the wiring harness, connectors and switches fitted by us.",
+    "exclusions": [
+      "Aftermarket accessories and the wiring for them"
+    ]
+  },
+  {
+    "component": "OTHER",
+    "title": "Other components",
+    "months": 3,
+    "kmLimit": null,
+    "hourLimit": null,
+    "coverage": "Defects in other parts fitted by us when the vehicle was built.",
+    "exclusions": [
+      "Wear items such as tyres, brake pads and bearings"
+    ]
+  }
+]

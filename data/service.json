@@ -1,0 +1,81 @@
+{
+  "serviceTypes": [
+    {
+      "slug": "warranty-repair",
+      "name": "Warranty repair",
+      "description": "Used for approved warranty claims. Priced on inspection.",
+      "durationMinutes": 180,
+      "pricePaise": null,
+      "warrantyEligible": true
+    }
+  ],
+  "locations": [
+    {
+      "slug": "helios-workshop-rvce",
+      "name": "Helios Workshop",
+      "address": "Mysore Road, Bengaluru 560059",
+      "mapUrl": null,
+      "timezone": "Asia/Kolkata",
+      "_hoursNote": "Opening hours, slot length, capacity and notice are provisional until the team confirms them; they only drive the slot picker.",
+      "hours": {
+        "mon": [
+          [
+            "09:30",
+            "17:30"
+          ]
+        ],
+        "tue": [
+          [
+            "09:30",
+            "17:30"
+          ]
+        ],
+        "wed": [
+          [
+            "09:30",
+            "17:30"
+          ]
+        ],
+        "thu": [
+          [
+            "09:30",
+            "17:30"
+          ]
+        ],
+        "fri": [
+          [
+            "09:30",
+            "17:30"
+          ]
+        ],
+        "sat": [
+          [
+            "10:00",
+            "14:00"
+          ]
+        ],
+        "sun": []
+      },
+      "slotMinutes": 30,
+      "minNoticeHours": 12,
+      "maxAdvanceDays": 30,
+      "resources": [
+        {
+          "kind": "TEST_RIDE",
+          "name": "Test track",
+          "capacity": 2
+        },
+        {
+          "kind": "SERVICE_BAY",
+          "name": "Service bays",
+          "capacity": 2
+        }
+      ],
+      "blackouts": []
+    }
+  ],
+  "testRide": {
+    "_note": "Used to size booking slots. Not shown on the site until the team confirms it.",
+    "durationMinutes": 30
+  }
+}

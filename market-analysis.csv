@@ -1,0 +1,25 @@
+﻿sku,part,subsystem,status,low_inr,typical_inr,high_inr,unit,gst,confidence,date_checked,sources,notes
+SMP-PWR-001,Motor mount bracket,POWERTRAIN,no reliable public price,,,,,,,2026-12-22,,Made to the car's own design. Get a fabricator's quote from the drawing.
+SMP-PWR-002,Drive chain,POWERTRAIN,priced,136,318,499,per chain,not stated,low,2026-12-22,https://m.indiamart.com/impcat/motorcycle-chain.html,"Only two single 428 chains with a price; motorcycle chains, not confirmed for the car. Confirm the chain pitch and length first. Sprocket kits left out."
+SMP-ELE-001,Main wiring harness,ELECTRICAL,no reliable public price,,,,,,,2026-12-22,,Built to the car's own wiring diagram. Listed harnesses are for other vehicles and are not comparable.
+SMP-ELE-002,Kill switch,ELECTRICAL,priced,181,190,198.24,per switch,included,low,2026-12-22,https://evelta.com/la38-11zs-22mm-mushroom-head-emergency-push-button-switch-red | https://www.moglix.com/yokins-22mm-220v-1nc-red-emergency-stop-push-button-eb2m-a-01-zs/mp/msnvk1plp84j51,22 mm industrial emergency-stop buttons. Check them against the event rulebook before buying; a rulebook-specified switch may cost much more.
+SMP-SUS-001,Front A-arm,SUSPENSION_STEERING,no reliable public price,,,,,,,2026-12-22,,Made to the car's suspension geometry; only car control arms were listed. Get a fabricator's quote.
+SMP-SUS-002,Tie rod end,SUSPENSION_STEERING,priced,90,90,410,per piece,not stated,low,2026-12-22,https://m.indiamart.com/impcat/tie-rod-end-assemblies.html,"Generic ball-joint tie rod ends (one M10x1.5), none sold as ATV parts. Match the thread and taper first."
+SMP-BRK-001,Brake pad set,BRAKES,priced,45,65,2250,per set,not stated,low,2026-12-22,https://dir.indiamart.com/indore/motorcycle-brake-pad.html | https://m.indiamart.com/nileshautospare,"Two-wheeler pads, none confirmed to fit the car's callipers. The Rs 2,250 set is a branded outlier."
+SMP-BRK-002,Brake disc,BRAKES,priced,750,1350,1750,per disc,not stated,medium,2026-12-22,https://m.indiamart.com/crosshead-engineering | https://m.indiamart.com/impcat/atv-parts.html | https://m.indiamart.com/parsonengineers,Discs listed for go-kart or ATV use. Check diameter and bolt pattern.
+SMP-CHS-001,Body panel set,CHASSIS_BODY,no reliable public price,,,,,,,2026-12-22,,Made to the car's own shape. Get a fabricator's quote from the CAD.
+SMP-SAF-001,Racing harness,SAFETY_GEAR,priced,9000,9750,12000,per harness,not included where stated,medium,2026-12-22,https://www.indiamart.com/proddetail/5-point-harness-seat-belt-10881011297.html | https://www.indiamart.com/proddetail/beltenick-sfi-5-point-harness-21052502112.html | https://dir.indiamart.com/impcat/racing-seat-belt.html,5-point harnesses (SFI 16.1 where stated). Add GST. Check the event rulebook.
+SMP-MER-001,Team tee,MERCHANDISE,priced,72,180,350,per tee,not stated,medium,2026-12-22,https://m.indiamart.com/impcat/custom-t-shirt.html | https://qikink.com/custom-t-shirt-printing,"Median of 31 custom tee listings; fabric, print and minimum order differ and are mostly not stated."
+SMP-MER-002,Team cap,MERCHANDISE,priced,30,128,280,per cap,not stated,medium,2026-12-22,https://m.indiamart.com/impcat/embroidered-cap.html | https://qikink.com/custom-caps/,"Median of 34 embroidered cap listings, mostly bulk sellers. A single print-on-demand cap starts at Rs 294 (Qikink)."
+
+"SUMMARY BY SUBSYSTEM (reference purchase prices, not selling prices)"
+subsystem,parts_in_catalogue,parts_priced,average_typical_inr
+POWERTRAIN,2,1,318
+ELECTRICAL,2,1,190
+SUSPENSION_STEERING,2,1,90
+BRAKES,2,2,708
+CHASSIS_BODY,1,0,no reliable public price
+SAFETY_GEAR,1,1,9750
+MERCHANDISE,2,2,154
+
+"typical = median of the listed prices. Listing prices are sellers' asking prices, read on the date shown; GST treatment varies and shipping is not included."

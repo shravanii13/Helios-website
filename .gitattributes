@@ -1,0 +1,11 @@
+# Keep LF in the repository (Vercel builds on Linux); Git converts on checkout as needed.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.glb binary
+*.fbx binary
+*.pdf binary

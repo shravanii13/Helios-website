@@ -1,0 +1,225 @@
+[
+  {
+    "sku": "TST-PWR-001",
+    "partNumber": "TEST-PT-0001",
+    "slug": "motor-mount-bracket-test",
+    "name": "Motor mount bracket",
+    "description": "Test product. Replace with the real part, price and stock.",
+    "subsystem": "POWERTRAIN",
+    "pricePaise": 350000,
+    "stock": 6,
+    "leadTimeDays": null,
+    "preorder": "NONE",
+    "fits": [
+      "mining",
+      "defence",
+      "farming"
+    ],
+    "images": [],
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Test value",
+        "unit": null
+      }
+    ]
+  },
+  {
+    "sku": "TST-PWR-002",
+    "partNumber": "TEST-PT-0002",
+    "slug": "drive-chain-test",
+    "name": "Drive chain",
+    "description": "Test product. Replace with the real part, price and stock.",
+    "subsystem": "POWERTRAIN",
+    "pricePaise": 220000,
+    "stock": 0,
+    "leadTimeDays": 14,
+    "preorder": "PAY_NOW",
+    "fits": [
+      "mining",
+      "defence",
+      "farming"
+    ],
+    "images": [],
+    "specs": []
+  },
+  {
+    "sku": "TST-ELE-001",
+    "partNumber": "TEST-EL-0001",
+    "slug": "main-wiring-harness-test",
+    "name": "Main wiring harness",
+    "description": "Test product. Replace with the real part, price and stock.",
+    "subsystem": "ELECTRICAL",
+    "pricePaise": 680000,
+    "stock": 2,
+    "leadTimeDays": null,
+    "preorder": "NONE",
+    "fits": [
+      "mining",
+      "defence"
+    ],
+    "images": [],
+    "specs": []
+  },
+  {
+    "sku": "TST-ELE-002",
+    "partNumber": "TEST-EL-0002",
+    "slug": "kill-switch-test",
+    "name": "Kill switch",
+    "description": "Test product. Replace with the real part, price and stock.",
+    "subsystem": "ELECTRICAL",
+    "pricePaise": 120000,
+    "stock": 10,
+    "leadTimeDays": null,
+    "preorder": "NONE",
+    "fits": [
+      "mining",
+      "defence",
+      "farming"
+    ],
+    "images": [],
+    "specs": []
+  },
+  {
+    "sku": "TST-SUS-001",
+    "partNumber": "TEST-SS-0001",
+    "slug": "front-a-arm-test",
+    "name": "Front A-arm",
+    "description": "Test product. Replace with the real part, price and stock.",
+    "subsystem": "SUSPENSION_STEERING",
+    "pricePaise": 540000,
+    "stock": 0,
+    "leadTimeDays": 21,
+    "preorder": "PAY_ON_CONFIRM",
+    "fits": [
+      "mining",
+      "defence",
+      "farming"
+    ],
+    "images": [],
+    "specs": []
+  },
+  {
+    "sku": "TST-SUS-002",
+    "partNumber": "TEST-SS-0002",
+    "slug": "tie-rod-end-test",
+    "name": "Tie rod end",
+    "description": "Test product. Replace with the real part, price and stock.",
+    "subsystem": "SUSPENSION_STEERING",
+    "pricePaise": 90000,
+    "stock": 12,
+    "leadTimeDays": null,
+    "preorder": "NONE",
+    "fits": [
+      "mining",
+      "defence",
+      "farming"
+    ],
+    "images": [],
+    "specs": []
+  },
+  {
+    "sku": "TST-BRK-001",
+    "partNumber": "TEST-BR-0001",
+    "slug": "brake-pad-set-test",
+    "name": "Brake pad set",
+    "description": "Test product. Replace with the real part, price and stock.",
+    "subsystem": "BRAKES",
+    "pricePaise": 160000,
+    "stock": 8,
+    "leadTimeDays": null,
+    "preorder": "NONE",
+    "fits": [
+      "mining",
+      "defence",
+      "farming"
+    ],
+    "images": [],
+    "specs": []
+  },
+  {
+    "sku": "TST-BRK-002",
+    "partNumber": "TEST-BR-0002",
+    "slug": "brake-disc-test",
+    "name": "Brake disc",
+    "description": "Test product. Replace with the real part, price and stock.",
+    "subsystem": "BRAKES",
+    "pricePaise": 310000,
+    "stock": 3,
+    "leadTimeDays": null,
+    "preorder": "NONE",
+    "fits": [
+      "defence"
+    ],
+    "images": [],
+    "specs": []
+  },
+  {
+    "sku": "TST-CHS-001",
+    "partNumber": "TEST-CB-0001",
+    "slug": "body-panel-set-test",
+    "name": "Body panel set",
+    "description": "Test product. Replace with the real part, price and stock.",
+    "subsystem": "CHASSIS_BODY",
+    "pricePaise": 1250000,
+    "stock": 0,
+    "leadTimeDays": 30,
+    "preorder": "PAY_ON_CONFIRM",
+    "fits": [
+      "mining",
+      "defence",
+      "farming"
+    ],
+    "images": [],
+    "specs": []
+  },
+  {
+    "sku": "TST-SAF-001",
+    "partNumber": "TEST-SG-0001",
+    "slug": "racing-harness-test",
+    "name": "Racing harness",
+    "description": "Test product. Replace with the real part, price and stock.",
+    "subsystem": "SAFETY_GEAR",
+    "pricePaise": 450000,
+    "stock": 4,
+    "leadTimeDays": null,
+    "preorder": "NONE",
+    "fits": [
+      "mining",
+      "defence",
+      "farming"
+    ],
+    "images": [],
+    "specs": []
+  },
+  {
+    "sku": "TST-MER-001",
+    "partNumber": "TEST-MR-0001",
+    "slug": "team-tee-test",
+    "name": "Team tee",
+    "description": "Test product. Replace with real merchandise, price and stock.",
+    "subsystem": "MERCHANDISE",
+    "pricePaise": 59900,
+    "stock": 25,
+    "leadTimeDays": null,
+    "preorder": "NONE",
+    "fits": [],
+    "images": [],
+    "specs": []
+  },
+  {
+    "sku": "TST-MER-002",
+    "partNumber": "TEST-MR-0002",
+    "slug": "team-cap-test",
+    "name": "Team cap",
+    "description": "Test product. Replace with real merchandise, price and stock.",
+    "subsystem": "MERCHANDISE",
+    "pricePaise": 39900,
+    "stock": 0,
+    "leadTimeDays": 10,
+    "preorder": "PAY_NOW",
+    "fits": [],
+    "images": [],
+    "specs": []
+  }
+]

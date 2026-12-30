@@ -1,0 +1,215 @@
+[
+  {
+    "slug": "mining",
+    "name": "Mining",
+    "tagline": "Configuration for mine sites",
+    "basePricePaise": 72000000,
+    "priceConfirmed": true,
+    "headlineSpecs": [
+      {
+        "specKey": "powertrain.motor_peak_power"
+      },
+      {
+        "specKey": "powertrain.battery_capacity"
+      },
+      {
+        "specKey": "performance.top_speed"
+      },
+      {
+        "specKey": "dimensions_weight.kerb_weight"
+      }
+    ],
+    "features": [
+      "Test feature: adjustable dampers",
+      "Test feature: data logging"
+    ],
+    "heroImage": "/photos/variant-mining-side-1600.webp",
+    "gallery": [
+      {
+        "file": "/photos/variant-mining-side-1600.webp",
+        "view": "side",
+        "alt": "Side view of the Mining concept: a front recovery winch with a yellow hook and two square lamps, an amber beacon on the white roof, a camera on a raised mast, a skid plate under the frame and a yellow test box on the rear rack."
+      },
+      {
+        "file": "/photos/variant-mining-cad-1600.webp",
+        "view": "front-three-quarter",
+        "kind": "cad",
+        "alt": "GT27 Mining variant CAD view, with front winch, roof beacon, camera mast and yellow equipment box"
+      }
+    ],
+    "addons": [
+      "data-logger-kit",
+      "skid-plate-upgrade",
+      "portable-charger",
+      "race-seat"
+    ],
+    "liveries": [
+      {
+        "slug": "helios-yellow",
+        "name": "Helios Yellow",
+        "swatchHex": "#F5D000",
+        "materials": {
+          "body_paint": "#F5D000"
+        },
+        "pricePaise": 0
+      },
+      {
+        "slug": "asphalt-black",
+        "name": "Asphalt Black",
+        "swatchHex": "#1A1A1A",
+        "materials": {
+          "body_paint": "#1A1A1A"
+        },
+        "pricePaise": 0
+      },
+      {
+        "slug": "gt-red",
+        "name": "GT Red",
+        "swatchHex": "#D22B2B",
+        "materials": {
+          "body_paint": "#D22B2B"
+        },
+        "pricePaise": 1500000
+      }
+    ]
+  },
+  {
+    "slug": "defence",
+    "name": "Defence",
+    "tagline": "Configuration for defence use",
+    "basePricePaise": 78000000,
+    "priceConfirmed": true,
+    "headlineSpecs": [
+      {
+        "specKey": "powertrain.motor_peak_power"
+      },
+      {
+        "specKey": "powertrain.battery_capacity"
+      },
+      {
+        "specKey": "performance.top_speed"
+      },
+      {
+        "specKey": "dimensions_weight.kerb_weight"
+      }
+    ],
+    "features": [
+      "Test feature: adjustable dampers",
+      "Test feature: data logging",
+      "Test feature: race seat"
+    ],
+    "heroImage": "/photos/variant-defence-front-three-quarter-1600.webp",
+    "gallery": [
+      {
+        "file": "/photos/variant-defence-front-three-quarter-1600.webp",
+        "view": "front-three-quarter",
+        "alt": "Front three-quarter view of the olive Defence concept: two round lamps, a dome and a rolled camouflage cover on the roof, a whip antenna, a rifle mounted upright behind the seat, a handheld radio showing CH 12 beside the seat, a hard case and first-aid pouch, on knobbly off-road tyres."
+      },
+      {
+        "file": "/photos/variant-defence-cad-1600.webp",
+        "view": "front-three-quarter",
+        "kind": "cad",
+        "alt": "GT27 Defence variant CAD view, with olive roof, two searchlights, rolled cover, whip antenna and rear equipment box"
+      }
+    ],
+    "addons": [
+      "data-logger-kit",
+      "skid-plate-upgrade",
+      "portable-charger",
+      "race-seat"
+    ],
+    "liveries": [
+      {
+        "slug": "helios-yellow",
+        "name": "Helios Yellow",
+        "swatchHex": "#F5D000",
+        "materials": {
+          "body_paint": "#F5D000"
+        },
+        "pricePaise": 0
+      },
+      {
+        "slug": "gt-red",
+        "name": "GT Red",
+        "swatchHex": "#D22B2B",
+        "materials": {
+          "body_paint": "#D22B2B"
+        },
+        "pricePaise": 0
+      },
+      {
+        "slug": "bone-white",
+        "name": "Bone White",
+        "swatchHex": "#F3F1EA",
+        "materials": {
+          "body_paint": "#F3F1EA"
+        },
+        "pricePaise": 1500000
+      }
+    ]
+  },
+  {
+    "slug": "farming",
+    "name": "Farming",
+    "tagline": "Configuration for farm work",
+    "basePricePaise": 65000000,
+    "priceConfirmed": true,
+    "headlineSpecs": [
+      {
+        "specKey": "powertrain.motor_peak_power"
+      },
+      {
+        "specKey": "powertrain.battery_capacity"
+      },
+      {
+        "specKey": "performance.top_speed"
+      },
+      {
+        "specKey": "dimensions_weight.kerb_weight"
+      }
+    ],
+    "features": [
+      "Test feature: standard seat",
+      "Test feature: standard suspension tune"
+    ],
+    "heroImage": "/photos/variant-farming-side-1600.webp",
+    "gallery": [
+      {
+        "file": "/photos/variant-farming-side-1600.webp",
+        "view": "side",
+        "alt": "Side view of the Farming concept: a red front plough, a white roof with red edging, yellow and green seed and fertiliser hoppers, a pale blue liquid tank and a rear spray boom with yellow nozzles."
+      },
+      {
+        "file": "/photos/variant-farming-cad-1600.webp",
+        "view": "front-three-quarter",
+        "kind": "cad",
+        "alt": "GT27 Farming variant CAD view, with front plough, rear hoppers, liquid tank and sprayer boom"
+      }
+    ],
+    "addons": [
+      "data-logger-kit",
+      "skid-plate-upgrade",
+      "portable-charger"
+    ],
+    "liveries": [
+      {
+        "slug": "helios-yellow",
+        "name": "Helios Yellow",
+        "swatchHex": "#F5D000",
+        "materials": {
+          "body_paint": "#F5D000"
+        },
+        "pricePaise": 0
+      },
+      {
+        "slug": "asphalt-black",
+        "name": "Asphalt Black",
+        "swatchHex": "#1A1A1A",
+        "materials": {
+          "body_paint": "#1A1A1A"
+        },
+        "pricePaise": 0
+      }
+    ]
+  }
+]

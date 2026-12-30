@@ -1,0 +1,20 @@
+{
+  "email": "teamhelios.sae@gmail.com",
+  "emailConfirmed": false,
+  "phone": null,
+  "whatsapp": null,
+  "workshop": {
+    "name": "Helios Workshop, RVCE",
+    "lines": [
+      "RV College of Engineering",
+      "Mysore Road",
+      "Bengaluru 560059"
+    ],
+    "mapUrl": null
+  },
+  "social": {
+    "instagram": null,
+    "linkedin": null,
+    "youtube": null
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "emiDisclaimer": "Indicative only. Final rates and approval depend on the lender.",
+  "warrantyClaimProcess": "Every claim is decided after inspection. If a claim is declined, we tell you why.",
+  "legal": {
+    "legal_entity": {
+      "todo": "confirm the legal entity: RVCE / the trust that runs RVCE / a registered team entity",
+      "value": null
+    },
+    "storage_provider": {
+      "todo": "keep whichever is used",
+      "value": null
+    },
+    "couriers": {
+      "todo": "name the courier(s)",
+      "value": null
+    },
+    "retention_bookings": {
+      "todo": "set a period, e.g. 2 years after the last contact",
+      "value": null
+    },
+    "retention_orders": {
+      "todo": "confirm the period",
+      "value": null
+    },
+    "retention_warranty": {
+      "todo": "set a period",
+      "value": null
+    },
+    "grievance_officer": {
+      "todo": "name, email and phone of the person who handles privacy requests",
+      "value": null
+    },
+    "grievance_reply_time": {
+      "todo": "set a time, e.g. 7 days",
+      "value": null
+    },
+    "gst_status": {
+      "todo": "confirm whether prices include GST, and GST registration",
+      "value": null
+    },
+    "waiver": {
+      "todo": "attach or describe the waiver",
+      "value": null
+    },
+    "liability": {
+      "todo": "liability limits and governing law (e.g. courts at Bengaluru), to be written with RVCE",
+      "value": null
+    },
+    "booking_cancel_cutoff": {
+      "todo": "set a cut-off, e.g. 2 hours before the slot",
+      "value": null
+    },
+    "refund_time": {
+      "todo": "confirm the typical refund time, e.g. 5–7 working days",
+      "value": null
+    },
+    "custom_part_cancel_rule": {
+      "todo": "confirm this rule",
+      "value": null
+    },
+    "return_policy": {
+      "todo": "return window, condition and who pays return shipping",
+      "value": null
+    },
+    "fault_report_window": {
+      "todo": "set a period",
+      "value": null
+    },
+    "pickup_hours": {
+      "todo": "pickup hours",
+      "value": null
+    },
+    "delivery_area": {
+      "todo": "confirm the area served, and any items that are pickup-only (e.g. body panels)",
+      "value": null
+    },
+    "dispatch_time": {
+      "todo": "set a dispatch time",
+      "value": null
+    },
+    "delivery_charges": {
+      "todo": "flat rate, by weight, or free above an amount",
+      "value": null
+    },
+    "damage_report_window": {
+      "todo": "set a period",
+      "value": null
+    }
+  }
+}

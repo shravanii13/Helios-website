@@ -1,0 +1,45 @@
+[
+  {
+    "slug": "data-logger-kit",
+    "name": "Data logger kit",
+    "description": "Test add-on. Replace with the real DAQ kit description and price.",
+    "pricePaise": 1800000,
+    "fits": [
+      "mining",
+      "defence",
+      "farming"
+    ]
+  },
+  {
+    "slug": "skid-plate-upgrade",
+    "name": "Skid plate upgrade",
+    "description": "Test add-on. Replace with the real part and price.",
+    "pricePaise": 950000,
+    "fits": [
+      "mining",
+      "defence",
+      "farming"
+    ]
+  },
+  {
+    "slug": "portable-charger",
+    "name": "Portable charger",
+    "description": "Test add-on. Replace with the real charger spec and price.",
+    "pricePaise": 2400000,
+    "fits": [
+      "mining",
+      "defence",
+      "farming"
+    ]
+  },
+  {
+    "slug": "race-seat",
+    "name": "Race seat upgrade",
+    "description": "Test add-on. Replace with the real seat and price.",
+    "pricePaise": 1200000,
+    "fits": [
+      "mining",
+      "defence"
+    ]
+  }
+]

@@ -1,0 +1,191 @@
+[
+  {
+    "slug": "mining",
+    "name": "Helios Mining",
+    "tagline": "Electric utility vehicle for mines and quarries",
+    "basePricePaise": 72000000,
+    "priceConfirmed": true,
+    "headlineSpecs": [
+      {
+        "specKey": "powertrain.motor_peak_power"
+      },
+      {
+        "specKey": "powertrain.battery_capacity"
+      },
+      {
+        "specKey": "performance.top_speed"
+      },
+      {
+        "specKey": "dimensions_weight.kerb_weight"
+      }
+    ],
+    "features": [],
+    "heroImage": "/photos/variant-mining-side-1600.webp",
+    "gallery": [
+      {
+        "file": "/photos/variant-mining-side-1600.webp",
+        "view": "side",
+        "alt": "Side view of the Helios Mining concept: a front recovery winch with a yellow hook and two square lamps, an amber beacon on the white roof, a camera on a raised mast, a skid plate under the frame and a yellow box on the rear rack."
+      },
+      {
+        "file": "/photos/variant-mining-cad-1600.webp",
+        "view": "front-three-quarter",
+        "kind": "cad",
+        "alt": "Helios Mining CAD view, with front winch, roof beacon, camera mast and yellow equipment box"
+      }
+    ],
+    "addons": [],
+    "liveries": [
+      {
+        "slug": "helios-yellow",
+        "name": "Helios Yellow",
+        "swatchHex": "#F5D000",
+        "materials": {
+          "body_paint": "#F5D000"
+        },
+        "pricePaise": 0
+      },
+      {
+        "slug": "asphalt-black",
+        "name": "Asphalt Black",
+        "swatchHex": "#1A1A1A",
+        "materials": {
+          "body_paint": "#1A1A1A"
+        },
+        "pricePaise": 0
+      },
+      {
+        "slug": "gt-red",
+        "name": "GT Red",
+        "swatchHex": "#D22B2B",
+        "materials": {
+          "body_paint": "#D22B2B"
+        },
+        "pricePaise": 0
+      }
+    ]
+  },
+  {
+    "slug": "defence",
+    "name": "Helios Defence",
+    "tagline": "Electric patrol and support vehicle for defence teams",
+    "basePricePaise": 78000000,
+    "priceConfirmed": true,
+    "headlineSpecs": [
+      {
+        "specKey": "powertrain.motor_peak_power"
+      },
+      {
+        "specKey": "powertrain.battery_capacity"
+      },
+      {
+        "specKey": "performance.top_speed"
+      },
+      {
+        "specKey": "dimensions_weight.kerb_weight"
+      }
+    ],
+    "features": [],
+    "heroImage": "/photos/variant-defence-front-three-quarter-1600.webp",
+    "gallery": [
+      {
+        "file": "/photos/variant-defence-front-three-quarter-1600.webp",
+        "view": "front-three-quarter",
+        "alt": "Front three-quarter view of the olive Helios Defence concept: two round lamps, a dome and a rolled camouflage cover on the roof, a whip antenna, a rifle mounted upright behind the seat, a handheld radio showing CH 12 beside the seat, a hard case and first-aid pouch, on knobbly off-road tyres."
+      },
+      {
+        "file": "/photos/variant-defence-cad-1600.webp",
+        "view": "front-three-quarter",
+        "kind": "cad",
+        "alt": "Helios Defence CAD view, with olive roof, two searchlights, rolled cover, whip antenna and rear equipment box"
+      }
+    ],
+    "addons": [],
+    "liveries": [
+      {
+        "slug": "helios-yellow",
+        "name": "Helios Yellow",
+        "swatchHex": "#F5D000",
+        "materials": {
+          "body_paint": "#F5D000"
+        },
+        "pricePaise": 0
+      },
+      {
+        "slug": "gt-red",
+        "name": "GT Red",
+        "swatchHex": "#D22B2B",
+        "materials": {
+          "body_paint": "#D22B2B"
+        },
+        "pricePaise": 0
+      },
+      {
+        "slug": "bone-white",
+        "name": "Bone White",
+        "swatchHex": "#F3F1EA",
+        "materials": {
+          "body_paint": "#F3F1EA"
+        },
+        "pricePaise": 0
+      }
+    ]
+  },
+  {
+    "slug": "farming",
+    "name": "Helios Farm",
+    "tagline": "Electric utility vehicle for farms and estates",
+    "basePricePaise": 65000000,
+    "priceConfirmed": true,
+    "headlineSpecs": [
+      {
+        "specKey": "powertrain.motor_peak_power"
+      },
+      {
+        "specKey": "powertrain.battery_capacity"
+      },
+      {
+        "specKey": "performance.top_speed"
+      },
+      {
+        "specKey": "dimensions_weight.kerb_weight"
+      }
+    ],
+    "features": [],
+    "heroImage": "/photos/variant-farming-side-1600.webp",
+    "gallery": [
+      {
+        "file": "/photos/variant-farming-side-1600.webp",
+        "view": "side",
+        "alt": "Side view of the Helios Farm concept: a red front plough, a white roof with red edging, yellow and green seed and fertiliser hoppers, a pale blue liquid tank and a rear spray boom with yellow nozzles."
+      },
+      {
+        "file": "/photos/variant-farming-cad-1600.webp",
+        "view": "front-three-quarter",
+        "kind": "cad",
+        "alt": "Helios Farm CAD view, with front plough, rear hoppers, liquid tank and sprayer boom"
+      }
+    ],
+    "addons": [],
+    "liveries": [
+      {
+        "slug": "helios-yellow",
+        "name": "Helios Yellow",
+        "swatchHex": "#F5D000",
+        "materials": {
+          "body_paint": "#F5D000"
+        },
+        "pricePaise": 0
+      },
+      {
+        "slug": "asphalt-black",
+        "name": "Asphalt Black",
+        "swatchHex": "#1A1A1A",
+        "materials": {
+          "body_paint": "#1A1A1A"
+        },
+        "pricePaise": 0
+      }
+    ]
+  }
+]

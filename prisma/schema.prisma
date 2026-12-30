@@ -1,0 +1,897 @@
+// THR Sales & Service: data model. See PLAN.md and DECISIONS.md.
+//
+// Conventions
+// - Money is integer paise (Int). ₹1 = 100 paise.
+// - Rates are integer basis points (bps). 9.5% = 950.
+// - Every DateTime is stored in UTC and shown / generated in Asia/Kolkata.
+// - A catalogue value is either confirmed or empty (TBC). There is no sample data.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── Enums ─────────────────────────────
+
+enum Role {
+  CUSTOMER
+  STAFF
+  ADMIN
+}
+
+enum PreorderMode {
+  NONE
+  PAY_NOW
+  PAY_ON_CONFIRM
+}
+
+enum ResourceKind {
+  TEST_RIDE
+  SERVICE_BAY
+}
+
+enum BookingKind {
+  TEST_RIDE
+  SERVICE
+  WARRANTY
+}
+
+enum BookingStatus {
+  BOOKED
+  CHECKED_IN
+  IN_SERVICE
+  READY
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum WarrantyComponent {
+  BATTERY_PACK
+  MOTOR
+  CONTROLLER
+  CHASSIS
+  ELECTRICS
+  OTHER
+}
+
+enum ClaimStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+  SERVICE_SCHEDULED
+  RESOLVED
+}
+
+enum OrderKind {
+  SHOP
+  PARTS
+  QUOTE
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PLACED
+  CONFIRMED
+  PROCURING
+  IN_PRODUCTION
+  SHIPPED
+  READY_FOR_PICKUP
+  DELIVERED
+  CANCELLED
+}
+
+enum Fulfilment {
+  DELIVERY
+  PICKUP
+}
+
+enum PaymentStatus {
+  CREATED
+  AUTHORIZED
+  CAPTURED
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum RefundStatus {
+  PENDING
+  PROCESSED
+  FAILED
+}
+
+enum QuoteStatus {
+  REQUESTED
+  QUOTED
+  ACCEPTED
+  PAID
+  DECLINED
+  EXPIRED
+}
+
+enum FinanceKind {
+  LOAN
+  EMI
+  PAY_IN_FULL
+  OTHER
+}
+
+enum LeadType {
+  FINANCE
+  SALES
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
+enum TicketStatus {
+  OPEN
+  CLOSED
+}
+
+enum EmailStatus {
+  LOGGED
+  SENT
+  FAILED
+}
+
+enum UploadPurpose {
+  SERVICE_PHOTO
+  INVOICE
+  CLAIM_MEDIA
+  RFQ_DRAWING
+}
+
+// ───────────────────────────── Auth (Better Auth) ─────────────────────────────
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  role          Role      @default(CUSTOMER)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  bookings Booking[]
+  vehicles OwnedVehicle[]
+  orders   Order[]
+  cart     Cart?
+  audit    AuditLog[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+// ───────────────────────────── Catalogue ─────────────────────────────
+
+model Vehicle {
+  id         String    @id @default(cuid())
+  slug       String    @unique
+  name       String
+  tagline    String
+  heroCopy   String
+  overview   String
+  modelPath  String? // /models/gt27.glb once the pipeline has run
+  posterPath String?
+  images     Json      @default("[]") // [{ src, alt }]
+  hotspots   Hotspot[]
+  variants   Variant[]
+  updatedAt  DateTime  @updatedAt
+}
+
+model Hotspot {
+  id           String  @id @default(cuid())
+  vehicleId    String
+  vehicle      Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  key          String // motor, battery, suspension, brakes, chassis, cockpit
+  label        String
+  specGroupKey String // which SpecGroup.key it opens
+  position     String? // model-viewer "x y z" in metres, null until the model exists
+  normal       String?
+  sort         Int     @default(0)
+
+  @@unique([vehicleId, key])
+}
+
+model Variant {
+  id               String   @id @default(cuid())
+  vehicleId        String
+  vehicle          Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  slug             String   @unique
+  name             String
+  tagline          String
+  basePricePaise   Int? // null = price on request
+  priceConfirmed   Boolean  @default(false) // the team has confirmed basePricePaise
+  gstIncluded      Boolean? // null = not confirmed either way
+  headlineSpecKeys String[] // 4 × "group.item" keys into this variant's SpecItems (one source of truth)
+  features         String[]
+  heroImage        String?
+  gallery          Json     @default("[]") // [{ file, view, alt }], see src/lib/gallery.ts
+  sort             Int      @default(0)
+  active           Boolean  @default(true)
+  updatedAt        DateTime @updatedAt
+
+  liveries   Livery[]
+  specGroups SpecGroup[]
+  addons     AddonFit[]
+  products   ProductFit[]
+  bookings   Booking[]
+  vehicles   OwnedVehicle[]
+}
+
+model Livery {
+  id         String  @id @default(cuid())
+  variantId  String
+  variant    Variant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  slug       String
+  name       String
+  swatchHex  String
+  materials  Json    @default("{}") // { "<glTF material name>": "#RRGGBB" }
+  pricePaise Int? // extra over the base price; 0 = included, null = TBC
+  sort       Int     @default(0)
+  active     Boolean @default(true)
+
+  @@unique([variantId, slug])
+}
+
+model SpecGroup {
+  id        String     @id @default(cuid())
+  variantId String
+  variant   Variant    @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  key       String // powertrain | performance | chassis | suspension_steering | brakes | dimensions_weight | electronics_daq | safety
+  title     String
+  sort      Int        @default(0)
+  items     SpecItem[]
+
+  @@unique([variantId, key])
+}
+
+model SpecItem {
+  id       String    @id @default(cuid())
+  groupId  String
+  group    SpecGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  key      String
+  label    String
+  value    String? // null = TBC
+  unit     String? // kW, Nm, kWh, V, km/h, kg, mm …
+  note     String?
+  sort     Int       @default(0)
+
+  @@unique([groupId, key])
+}
+
+model Addon {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  name        String
+  description String
+  pricePaise  Int? // null = TBC
+  sort        Int        @default(0)
+  active      Boolean    @default(true)
+  fits        AddonFit[]
+}
+
+model AddonFit {
+  addonId   String
+  variantId String
+  addon     Addon   @relation(fields: [addonId], references: [id], onDelete: Cascade)
+  variant   Variant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+
+  @@id([addonId, variantId])
+}
+
+model Product {
+  id           String       @id @default(cuid())
+  sku          String       @unique
+  partNumber   String       @unique
+  slug         String       @unique
+  name         String
+  description  String
+  subsystem    String // category: a code from lib/shop/categories.ts, or a name the team added
+  pricePaise   Int? // null = TBC
+  gstIncluded  Boolean? // null = not confirmed either way
+  stock        Int          @default(0)
+  leadTimeDays Int?
+  preorder     PreorderMode @default(NONE)
+  images       Json         @default("[]") // [{ src, alt }]
+  specs        Json         @default("[]") // [{ label, value, unit }]
+  active       Boolean      @default(true)
+  updatedAt    DateTime     @updatedAt
+
+  fits       ProductFit[]
+  cartItems  CartItem[]
+  orderItems OrderItem[]
+
+  @@index([subsystem])
+}
+
+model ProductFit {
+  productId String
+  variantId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  variant   Variant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+
+  @@id([productId, variantId])
+}
+
+model Location {
+  id              String     @id @default(cuid())
+  slug            String     @unique
+  name            String
+  address         String
+  mapUrl          String?
+  timezone        String     @default("Asia/Kolkata")
+  hours           Json // { mon: [["09:30","17:30"]], …, sun: [] }
+  slotMinutes     Int        @default(30)
+  minNoticeHours  Int        @default(12)
+  maxAdvanceDays  Int        @default(30)
+  testRideMinutes Int        @default(30) // length of one test ride (service.json › testRide)
+  active          Boolean    @default(true)
+  rideMinutesConfirmed Boolean @default(false) // the team has confirmed testRideMinutes
+  resources       Resource[]
+  blackouts       Blackout[]
+  bookings        Booking[]
+}
+
+model Resource {
+  id           String            @id @default(cuid())
+  locationId   String
+  location     Location          @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  kind         ResourceKind
+  name         String
+  capacity     Int // number of seats: riders on track / service bays
+  active       Boolean           @default(true)
+  reservations SlotReservation[]
+  bookings     Booking[]
+
+  @@unique([locationId, kind])
+}
+
+model Blackout {
+  id           String        @id @default(cuid())
+  locationId   String
+  location     Location      @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  startsOn     DateTime      @db.Date // inclusive, IST calendar date
+  endsOn       DateTime      @db.Date // inclusive
+  resourceKind ResourceKind? // null = whole location closed
+  reason       String
+}
+
+model ServiceType {
+  id               String               @id @default(cuid())
+  slug             String               @unique
+  name             String
+  description      String
+  durationMinutes  Int
+  pricePaise       Int? // null = "on inspection"
+  warrantyEligible Boolean              @default(false)
+  sort             Int                  @default(0)
+  active           Boolean              @default(true)
+  bookings         BookingServiceType[]
+}
+
+model WarrantyTerm {
+  id         String            @id @default(cuid())
+  component  WarrantyComponent @unique
+  title      String
+  months     Int?
+  kmLimit    Int?
+  hourLimit  Int?
+  coverage   String
+  exclusions String[]
+}
+
+model FinanceOption {
+  id            String      @id @default(cuid())
+  slug          String      @unique
+  kind          FinanceKind
+  name          String
+  summary       String
+  eligibility   String[]
+  documents     String[] // listed only, never collected
+  rateMinBps    Int?
+  rateMaxBps    Int?
+  tenuresMonths Int[]
+  minDownPct    Int? // whole percent
+  partners      Json        @default("[]") // [{ name, confirmed }]: shown only when confirmed
+  sort          Int         @default(0)
+  active        Boolean     @default(true)
+  leads         Lead[]
+}
+
+model Faq {
+  id       String   @id @default(cuid())
+  slug     String   @unique
+  question String
+  answer   String
+  category String
+  tags     String[]
+  sort     Int      @default(0)
+  active   Boolean  @default(true)
+}
+
+// ───────────────────────────── Booking engine ─────────────────────────────
+
+model Booking {
+  id             String         @id @default(cuid())
+  ref            String         @unique // TR-…, SV-…, WS-…
+  kind           BookingKind
+  status         BookingStatus  @default(BOOKED)
+  locationId     String
+  location       Location       @relation(fields: [locationId], references: [id])
+  resourceId     String
+  resource       Resource       @relation(fields: [resourceId], references: [id])
+  seat           Int
+  startsAt       DateTime
+  endsAt         DateTime
+  variantId      String?
+  variant        Variant?       @relation(fields: [variantId], references: [id])
+  vehicleId      String?
+  vehicle        OwnedVehicle?  @relation(fields: [vehicleId], references: [id])
+  vin            String?
+  claimId        String?        @unique
+  claim          WarrantyClaim? @relation(fields: [claimId], references: [id])
+  name           String
+  phone          String
+  email          String
+  details        Json           @default("{}") // experience level, issue description, …
+  consentAt      DateTime
+  consentVersion String
+  manageVersion  Int            @default(1) // bump to kill old signed links
+  reminderSentAt DateTime?
+  userId         String?
+  user           User?          @relation(fields: [userId], references: [id])
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  reservations SlotReservation[]
+  events       BookingEvent[]
+  serviceTypes BookingServiceType[]
+  uploads      Upload[]
+
+  @@index([startsAt])
+  @@index([email])
+}
+
+/// One row per slot unit a booking (or hold) covers, all on the same seat.
+/// The unique key (resource, unitStart, seat) is what makes overlaps impossible:
+/// a 3-hour job at 10:00 owns 10:00…12:30 on its seat, so an 11:00 booking
+/// cannot take that seat. Holds are the same rows with expiresAt set, and expired
+/// holds are deleted in the same transaction before inserting. (DECISIONS #17)
+model SlotReservation {
+  id         String    @id @default(cuid())
+  resourceId String
+  resource   Resource  @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  unitStart  DateTime
+  seat       Int
+  bookingId  String?
+  booking    Booking?  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  holdToken  String?
+  expiresAt  DateTime? // set while held; null once confirmed
+  createdAt  DateTime  @default(now())
+
+  @@unique([resourceId, unitStart, seat])
+  @@index([resourceId, unitStart])
+  @@index([holdToken])
+  @@index([expiresAt])
+}
+
+model BookingEvent {
+  id        String        @id @default(cuid())
+  bookingId String
+  booking   Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  status    BookingStatus
+  note      String?
+  actorId   String?
+  createdAt DateTime      @default(now())
+}
+
+model BookingServiceType {
+  bookingId     String
+  serviceTypeId String
+  booking       Booking     @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  serviceType   ServiceType @relation(fields: [serviceTypeId], references: [id])
+
+  @@id([bookingId, serviceTypeId])
+}
+
+// ───────────────────────────── Ownership & warranty ─────────────────────────────
+
+model OwnedVehicle {
+  id              String          @id @default(cuid())
+  vin             String          @unique
+  variantId       String
+  variant         Variant         @relation(fields: [variantId], references: [id])
+  purchaseDate    DateTime        @db.Date
+  ownerName       String
+  phone           String
+  email           String
+  invoiceUploadId String?         @unique
+  invoice         Upload?         @relation("VehicleInvoice", fields: [invoiceUploadId], references: [id])
+  consentAt       DateTime
+  consentVersion  String          @default("2026-11-30-draft")
+  userId          String?
+  user            User?           @relation(fields: [userId], references: [id])
+  registeredAt    DateTime        @default(now())
+  claims          WarrantyClaim[]
+  bookings        Booking[]
+}
+
+model WarrantyClaim {
+  id             String            @id @default(cuid())
+  ref            String            @unique // WC-…
+  vehicleId      String
+  vehicle        OwnedVehicle      @relation(fields: [vehicleId], references: [id])
+  component      WarrantyComponent
+  description    String
+  odometerKm     Int?
+  hours          Int?
+  status         ClaimStatus       @default(SUBMITTED)
+  rejectReason   String?
+  preferredSlot  Json? // { locationId, date, time } the customer asked for
+  accessVersion  Int               @default(1)
+  consentAt      DateTime
+  consentVersion String            @default("2026-11-30-draft")
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  booking        Booking?
+  events         ClaimEvent[]
+  uploads        Upload[]
+}
+
+model ClaimEvent {
+  id        String        @id @default(cuid())
+  claimId   String
+  claim     WarrantyClaim @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  status    ClaimStatus
+  note      String?
+  actorId   String?
+  createdAt DateTime      @default(now())
+}
+
+// ───────────────────────────── Commerce ─────────────────────────────
+
+model Cart {
+  id        String     @id @default(cuid()) // also the guest cookie value
+  userId    String?    @unique
+  user      User?      @relation(fields: [userId], references: [id])
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  items     CartItem[]
+}
+
+model CartItem {
+  id        String  @id @default(cuid())
+  cartId    String
+  cart      Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  qty       Int
+  preorder  Boolean @default(false)
+
+  @@unique([cartId, productId])
+}
+
+model Order {
+  id                 String        @id @default(cuid())
+  number             String        @unique // THR-YYMM-XXXXXX
+  kind               OrderKind
+  status             OrderStatus   @default(PENDING_PAYMENT)
+  fulfilment         Fulfilment
+  name               String
+  email              String
+  phone              String
+  addressLine1       String?
+  addressLine2       String?
+  city               String?
+  state              String?
+  pincode            String?
+  subtotalPaise      Int
+  shippingPaise      Int           @default(0)
+  totalPaise         Int
+  payOnConfirm       Boolean       @default(false)
+  courier            String?
+  trackingUrl        String?
+  accessVersion      Int           @default(1)
+  consentAt          DateTime
+  consentVersion     String        @default("2026-11-30-draft")
+  userId             String?
+  user               User?         @relation(fields: [userId], references: [id])
+  quoteId            String?       @unique
+  quote              QuoteRequest? @relation(fields: [quoteId], references: [id])
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  cancelledAt        DateTime?
+  paidAt             DateTime?
+  /// In-stock items are taken off Product.stock when the order is created. If it
+  /// isn't paid by this time, the stock goes back (once: stockReleasedAt).
+  stockReservedUntil DateTime?
+  stockReleasedAt    DateTime?
+  deliveryEstimate   String? // e.g. "3–5 working days" at the time of ordering
+
+  items    OrderItem[]
+  events   OrderEvent[]
+  payments Payment[]
+  refunds  Refund[]
+
+  @@index([email])
+  @@index([phone])
+  @@index([status, stockReservedUntil])
+}
+
+model OrderItem {
+  id             String   @id @default(cuid())
+  orderId        String
+  order          Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId      String?
+  product        Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  sku            String
+  partNumber     String
+  name           String
+  unitPricePaise Int
+  qty            Int
+  preorder       Boolean  @default(false)
+  leadTimeDays   Int?
+}
+
+model OrderEvent {
+  id          String      @id @default(cuid())
+  orderId     String
+  order       Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status      OrderStatus
+  note        String?
+  courier     String?
+  trackingUrl String?
+  actorId     String?
+  createdAt   DateTime    @default(now())
+}
+
+model Payment {
+  id                String        @id @default(cuid())
+  orderId           String
+  order             Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  razorpayOrderId   String        @unique
+  razorpayPaymentId String?       @unique
+  amountPaise       Int
+  status            PaymentStatus @default(CREATED)
+  method            String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  refunds           Refund[]
+}
+
+model Refund {
+  id               String       @id @default(cuid())
+  orderId          String
+  order            Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  paymentId        String
+  payment          Payment      @relation(fields: [paymentId], references: [id])
+  razorpayRefundId String?      @unique
+  amountPaise      Int
+  status           RefundStatus @default(PENDING)
+  reason           String
+  actorId          String?
+  createdAt        DateTime     @default(now())
+}
+
+/// Razorpay webhook idempotency: an event id is processed at most once.
+model WebhookEvent {
+  id          String    @id @default(cuid())
+  provider    String
+  eventId     String    @unique
+  type        String
+  receivedAt  DateTime  @default(now())
+  processedAt DateTime?
+}
+
+model QuoteRequest {
+  id               String      @id @default(cuid())
+  ref              String      @unique // RFQ-…
+  name             String
+  email            String
+  phone            String
+  organisation     String?
+  items            Json // [{ partNumber?, description, qty }]
+  notes            String?
+  status           QuoteStatus @default(REQUESTED)
+  quotedItems      Json? // [{ description, qty, unitPricePaise, leadTimeDays }]
+  quotedTotalPaise Int?
+  staffNote        String?
+  validUntil       DateTime?
+  accessVersion    Int         @default(1)
+  consentAt        DateTime
+  consentVersion   String      @default("2026-11-30-draft")
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  order            Order?
+  uploads          Upload[]
+}
+
+// ───────────────────────────── Leads, chat, ops ─────────────────────────────
+
+model Lead {
+  id              String         @id @default(cuid())
+  type            LeadType
+  status          LeadStatus     @default(NEW)
+  name            String
+  phone           String
+  email           String
+  financeOptionId String?
+  financeOption   FinanceOption? @relation(fields: [financeOptionId], references: [id])
+  config          Json? // configurator selection (variant, livery, add-ons, price)
+  message         String?
+  consentAt       DateTime
+  consentVersion  String         @default("2026-11-30-draft")
+  createdAt       DateTime       @default(now())
+}
+
+model ChatSession {
+  id        String          @id @default(cuid())
+  userId    String?
+  ipHash    String
+  createdAt DateTime        @default(now())
+  expiresAt DateTime // createdAt + 30 days; purged by cron
+  messages  ChatMessage[]
+  handoffs  HandoffTicket[]
+}
+
+model ChatMessage {
+  id        String      @id @default(cuid())
+  sessionId String
+  session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  role      String // user | assistant | tool
+  content   Json
+  tokensIn  Int?
+  tokensOut Int?
+  createdAt DateTime    @default(now())
+
+  @@index([sessionId, createdAt])
+}
+
+model UnansweredQuestion {
+  id        String   @id @default(cuid())
+  sessionId String?
+  question  String
+  resolved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model HandoffTicket {
+  id        String       @id @default(cuid())
+  sessionId String?
+  session   ChatSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  name      String?
+  email     String?
+  phone     String?
+  summary   String
+  status    TicketStatus @default(OPEN)
+  createdAt DateTime     @default(now())
+  closedAt  DateTime?
+}
+
+/// Metadata only. The bytes live in the private object store under `key`
+/// (Supabase Storage / R2 / local fs) and are served by short-lived signed URLs.
+model Upload {
+  id           String         @id @default(cuid())
+  key          String         @unique
+  purpose      UploadPurpose
+  mime         String
+  size         Int
+  sha256       String
+  originalName String
+  bookingId    String?
+  booking      Booking?       @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  claimId      String?
+  claim        WarrantyClaim? @relation(fields: [claimId], references: [id], onDelete: SetNull)
+  quoteId      String?
+  quote        QuoteRequest?  @relation(fields: [quoteId], references: [id], onDelete: SetNull)
+  invoiceFor   OwnedVehicle?  @relation("VehicleInvoice")
+  createdAt    DateTime       @default(now())
+}
+
+model EmailLog {
+  id          String      @id @default(cuid())
+  template    String
+  to          String // where it was actually sent (DEMO_INBOX in demo mode)
+  originalTo  String // the customer / staff address it was meant for
+  subject     String
+  html        String
+  attachments Json        @default("[]") // [{ filename, contentType, size }]
+  status      EmailStatus @default(LOGGED)
+  providerId  String?
+  error       String?
+  relatedType String?
+  relatedId   String?
+  createdAt   DateTime    @default(now())
+
+  @@index([relatedType, relatedId])
+}
+
+model RateLimit {
+  key         String
+  windowStart DateTime
+  count       Int      @default(1)
+
+  @@id([key, windowStart])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String
+  actor     User     @relation(fields: [actorId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  diff      Json?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+}
+
+model DailySpend {
+  day       DateTime @id @db.Date
+  usdMicros Int      @default(0)
+  requests  Int      @default(0)
+  tokensIn  Int      @default(0)
+  tokensOut Int      @default(0)
+}
